@@ -1,0 +1,15 @@
+services:
+  slack-socket-service:
+    build:
+      context: ..
+      dockerfile: ops/slack/Dockerfile
+    working_dir: /slack
+    env_file:
+      - ../.env
+    restart: unless-stopped
+    networks:
+      - slack
+
+networks:
+  slack:
+    name: slack

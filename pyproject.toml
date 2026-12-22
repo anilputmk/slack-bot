@@ -1,0 +1,25 @@
+[project]
+name = "slack-socket-service"
+version = "0.1.0"
+description = "Local Slack Socket Mode service"
+authors = [
+    {name = "anilputmk", email = "anilputmk@yahoo.com"}
+]
+requires-python = ">=3.12"
+dependencies = ["slack-bolt (>=1.31.2,<2.0.0)", "python-dotenv (>=1.2.4,<2.0.0)"]
+
+[tool.poetry]
+packages = [{ include = "slack_service", from = "src" }]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.2.0,<10.0.0)"
+]
