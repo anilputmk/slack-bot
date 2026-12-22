@@ -6,6 +6,8 @@ V1 runs on a laptop or in Docker. It does not persist message IDs and does not s
 
 ## Slack app setup
 
+[https://app.slack.com/app-settings/T0ATNA0JPS8/A0ATJNJ3CSW/general](https://app.slack.com/app-settings/T0ATNA0JPS8/A0ATJNJ3CSW/general)
+
 Use the Slack app you already have.
 
 1. Enable **Socket Mode**.
