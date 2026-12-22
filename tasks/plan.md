@@ -10,7 +10,7 @@ Build a local/Docker Python service that connects to a personal Slack workspace 
 
 - **Bolt for Python + Socket Mode.** Official Slack path for a local process with no public HTTP URL. Bolt owns reconnects and event acks.
 - **Poetry 2.x.** `pyproject.toml` + `poetry.lock` are the dependency source of truth. Poetry manages the virtualenv. Runtime deps in the main group; `pytest` in `dev`.
-- **Layout:** `src/` for application code, `tests/` for tests, `ops/` for Dockerfile / Compose / dockerignore, `README.md` at the repo root. Poetry files stay at the root because Poetry expects `pyproject.toml` there.
+- **Layout:** `src/` for application code, `tests/` for tests, `ops/` for shared Compose, `ops/slack/` for the Slack Dockerfile and dockerignore, `README.md` at the repo root. Poetry files stay at the root because Poetry expects `pyproject.toml` there.
 - **Package split:** `src/slack_service/service/` owns Bolt, Socket Mode, listeners, and process start. `src/slack_service/utils/` owns filters and Slack write helpers. `config.py` stays a single module, not a config folder.
 - **No empty `repository/` in V1.** Persistence is deferred; add `src/slack_service/repository/` when state is stored.
 - **CLI entry** is `python -m slack_service` with subcommands `run` (default), `post`, and `reply`.
@@ -55,7 +55,7 @@ Foundations first: Poetry, `src`/`tests`/`ops` layout, config, write helpers, fi
 5. Start Bolt Socket Mode, cache bot user id, post startup ping.
 6. Echo human messages in-thread and ignore bot messages.
 7. Add CLI `post` and `reply`.
-8. Add `ops/Dockerfile`, `ops/docker-compose.yml`, and `ops/.dockerignore`; install from Poetry lock.
+8. Add `ops/slack/Dockerfile`, `ops/docker-compose.yml`, and `ops/slack/Dockerfile.dockerignore`; install from Poetry lock.
 9. Write root README and run the live checklist.
 
 Tasks 3 and 4 can proceed in parallel after Task 2. Tasks 8 and 9 can proceed after Task 7. Live Slack verification needs the operator’s tokens and cannot be fully automated here.
@@ -82,18 +82,25 @@ See [tasks/todo.md](todo.md).
 - [x] Task 7: Add CLI post and reply commands
 
 ### Checkpoint: Core Slack path
-- [ ] Local process connects with `.env` tokens
-- [ ] Startup ping, public echo, private echo, and self-ignore work live
-- [ ] CLI post and reply work live
+- [x] Local process connects with `.env` tokens
+- [x] Startup ping, public echo, and self-ignore work live
+- [x] CLI post works live
 - [x] Review with human before packaging
 
 ### Phase 3: Run anywhere locally
-- [ ] Task 8: Docker Compose under `ops/`
+- [x] Task 8: Docker Compose under `ops/`
 - [x] Task 9: Root README and V1 live checklist
 
 ### Checkpoint: Complete
-- [ ] All SPEC.md success criteria met
-- [ ] Ready for review
+- [x] V1 signed off as good enough
+- [x] Ready for review
+
+## Sign-off
+
+- Spec approved
+- Plan approved
+- Implementation signed off on 2026-12-22
+- Deferred live checks: private-channel echo, thread-reply echo, CLI `reply`, Compose live ping/echo
 
 ## Parallelization Opportunities
 
